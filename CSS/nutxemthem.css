@@ -1,0 +1,22 @@
+.load-more-btn {
+    background-color:#6f4f37;
+    color: white;
+    border: none; 
+    border-radius: 5px; 
+    padding: 10px 20px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.2s;
+}
+.load-more-btn:hover {
+    background-color: #6f4f37; 
+    transform: scale(1.05); 
+}
+.load-more-btn:active {
+    background-color: #6f4f37; 
+    transform: scale(0.98); 
+}
+.load-more-btn.disabled {
+    background-color: #E0C097; 
+    cursor: not-allowed;
+}

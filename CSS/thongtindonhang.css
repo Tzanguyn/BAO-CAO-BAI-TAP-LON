@@ -1,0 +1,109 @@
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #F5F3EE; 
+    color: #4A3F35; 
+    margin: 0;
+    padding: 0;
+}
+
+#hop_dung_noidung {
+    height: 420px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+#thongtin_donhang {
+    background: #E0D9D1;
+    padding: 15px; 
+    border-radius: 12px;
+    box-shadow: 2px 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+h3 {
+    color: #3B3027;
+    font-weight: 600;
+    margin-top: 0;
+}
+
+#danh_sach_giohang {
+    max-height: 300px;
+    overflow-y: auto;
+    padding-right: 10px;
+}
+
+.muc_giohang {
+    display: flex;
+    align-items: center;
+    background: #FFF;
+    margin-bottom: 12px;
+    padding: 10px;
+    border-radius: 10px;
+    box-shadow: 1px 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.muc_giohang img {
+    width: 70px;
+    height: 70px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-right: 15px;
+}
+
+.muc_giohang p {
+    margin: 5px 0;
+    font-size: 14px;
+}
+
+#tong_tien {
+    font-size: 18px;
+    font-weight: bold;
+    margin-top: 10px;
+    color: #3B3027;
+}
+
+#khung_nhap_thongtin {
+    background: #FFF;
+    padding: 15px; 
+    border-radius: 12px;
+    box-shadow: 2px 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.o_nhap {
+    width: 100%;
+    padding: 8px; 
+    border: 1px solid #C2B8B2;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+.khoang_cach_duoi {
+    margin-bottom: 10px; 
+}
+
+#phuong_thuc_thanhtoan {
+    margin-top: 15px;
+}
+
+.nut_bam {
+    padding: 8px 12px;
+    font-size: 14px;
+    font-weight: bold;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#nut_momo_qr {
+    background: #8D6E63;
+    color: white;
+}
+
+#nut_momo_atm {
+    background: #6D4C41;
+    color: white;
+}
+
+.nut_bam:hover {
+    opacity: 0.8;
+}

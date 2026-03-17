@@ -1,0 +1,130 @@
+.cart-list {
+    width: 90%;
+    margin: 10px auto;
+    padding: 10px;
+    background-color: #f9f9f9;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.cart-form {
+    width: 90%;
+
+}
+.cart-item {
+    display: flex;
+    align-items: center;
+    padding: 10px;
+    justify-content: space-between;
+    border-bottom: 1px solid #ddd;
+    transition: background-color 0.3s;
+}
+
+.cart-item:hover {
+    background-color: #f1f1f1;
+}
+
+.cart-item img {
+    width: 100px;
+    border-radius: 5px;
+}
+
+.cart-item h2, .cart-item p {
+    flex: 1;
+    margin: 0 20px;
+    color: #333;
+}
+
+.cart-item h2 {
+    font-size: 1.2em;
+}
+
+.cart-item p {
+    font-size: 1.1em;
+}
+
+.cart-item input[type="number"],
+.price-quantity input[type="number"] {
+    width: 100px;
+    text-align: center;
+    padding: 5px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+.cart-item input[type="checkbox"] {
+    margin-right: 10px;
+    transform: scale(1.5);
+}
+
+.remove-item {
+    cursor: pointer;
+    color: red;
+    font-size: 1.5em;
+    text-align: center;
+}
+
+.total-price {
+    text-align: center;
+    font-size: 1.8em;
+    color: #555;
+}
+
+.checkout-button {
+    display: block;
+    width: 80%;
+    padding: 15px;
+    background-color: #7d5d4d;
+    border: none;
+    font-size: 1.2em;
+    cursor: pointer;
+    text-align: center;
+    border-radius: 8px;
+    transition: background-color 0.3s;
+    margin: 20px auto 0;
+}
+
+.checkout-button a {
+    color: white;
+    text-decoration: none;
+    font-size: 28px;
+}
+
+.checkout-button:hover {
+    background-color: #554035;
+}
+
+.cart-item .product-details {
+    flex: 2;
+    display: flex;
+    flex-direction: column;
+}
+
+.price-quantity {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+@media (max-width: 768px) {
+    .cart-list {
+        width: 95%;
+    }
+    .cart-item {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .cart-item h2 {
+        font-size: 1em;
+    }
+    .cart-item p {
+        font-size: 0.9em;
+    }
+}
+
+.price-quantity span {
+    color: #7d5d4d; 
+    font-weight: bold; 
+    font-size: 1.2em; 
+}
+

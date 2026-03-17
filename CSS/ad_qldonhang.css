@@ -1,0 +1,107 @@
+body {
+    font-family: "Segoe UI", sans-serif;
+    margin: 40px auto;
+    max-width: 1000px;
+    color: #3c2f2f;
+  }
+  h2 {
+    text-align: center;
+    color: #3e2f23;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: white;
+    margin-top: 20px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.05);
+  }
+  th, td {
+    padding: 10px;
+    text-align: center;
+    border: 1px solid #ccc;
+  }
+  th {
+    background-color: #5a4535;
+    color: white;
+  }
+  select, button {
+    padding: 6px 10px;
+    border-radius: 5px;
+    border: 1px solid #bbb;
+  }
+  .update-btn {
+    background-color: #3e2c20;
+    color: white;
+    border: none;
+    cursor: pointer;
+  }
+  .update-btn:hover {
+    background-color: #5a4535;
+  }
+  .delete-btn {
+    background-color: red;
+    color: white;
+    border: none;
+    cursor: pointer;
+  }
+
+  .btn-detail {
+    background-color: #1565c0;
+    color: white;
+    border: none;
+    cursor: pointer;
+  }
+
+  .filter-form {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+    margin-bottom: 16px;
+    background: #f7f3f0;
+    border: 1px solid #e2d8d0;
+    border-radius: 8px;
+    padding: 12px;
+  }
+
+  .filter-form input,
+  .filter-form select {
+    padding: 8px 10px;
+    min-width: 150px;
+    border: 1px solid #c9bdb4;
+    border-radius: 6px;
+  }
+
+  .btn-reset {
+    display: inline-block;
+    padding: 7px 10px;
+    text-decoration: none;
+    color: #3e2c20;
+    border: 1px solid #3e2c20;
+    border-radius: 6px;
+    font-size: 13px;
+  }
+
+  .status-form {
+    margin-top: 8px;
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .status-badge {
+    display: inline-block;
+    padding: 4px 8px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #fff;
+  }
+
+  .badge-cho { background: #8d6e63; }
+  .badge-paid { background: #2e7d32; }
+  .badge-fail { background: #c62828; }
+  .badge-ship { background: #1565c0; }
+  .badge-done { background: #00897b; }
+  .badge-cancel { background: #616161; }

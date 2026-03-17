@@ -1,0 +1,110 @@
+body {
+    font-family: 'Roboto', sans-serif;
+    padding: 20px;
+    color: #3b2f2f;
+}
+
+.order-container {
+    max-width: 850px;
+    margin: auto;
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 2px 12px rgba(80, 50, 30, 0.2);
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.back-btn {
+    padding: 10px 18px;
+    background-color: transparent;
+    color: #7d5d4d;
+    text-decoration: none;
+    font-weight: 600;
+    border: 2px solid #7d5d4d;
+    border-radius: 5px;
+    transition: all 0.3s ease;
+}
+
+.back-btn:hover {
+    background-color: #7d5d4d;
+    color: white;
+}
+
+.info p {
+    margin: 6px 0;
+    font-size: 15px;
+}
+
+.product-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 25px;
+    background: #fff;
+}
+
+.product-table th,
+.product-table td {
+    border: 1px solid #ccc;
+    padding: 12px;
+    text-align: center;
+    font-size: 15px;
+}
+
+.product-table th {
+    background-color: #eae6e3;
+    color: #4d3a2d;
+    font-weight: 600;
+}
+
+.total {
+    text-align: right;
+    font-size: 18px;
+    margin-top: 25px;
+    font-weight: 600;
+    color: #5e4435;
+}
+
+.actions {
+    margin-top: 35px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.status-form select,
+.status-form button,
+.delete-btn {
+    padding: 8px 14px;
+    margin-left: 10px;
+    border-radius: 5px;
+    border: 1px solid #c7b6ab;
+    font-size: 14px;
+}
+
+.status-form button {
+    background-color: #7d5d4d;
+    color: white;
+    font-weight: 500;
+    border: none;
+}
+
+.status-form button:hover {
+    background-color: #5a4032;
+}
+
+.delete-btn {
+    background-color: #6d4c41;
+    color: white;
+    font-weight: 500;
+    border: none;
+}
+
+.delete-btn:hover {
+    background-color: #4a3228;
+}

@@ -1,0 +1,95 @@
+
+a {
+    color: inherit; 
+    text-decoration: none; 
+}
+
+a:hover {
+    color: inherit;
+    text-decoration: none;
+} 
+
+.thumbnail {
+    width: 150px;
+    height: 150px;
+    border: 2px solid transparent;
+    cursor: pointer;
+    transition: border-color 0.3s ease-in-out;
+    
+}
+.thumbnail:hover, .thumbnail.active {
+    border: 1px solid white;
+}
+.color-option {
+    border: 1px solid #888;
+    padding: 5px 15px;
+    margin: 3px;
+    cursor: pointer;
+    border-radius: 5px;
+    background-color: #ddd;
+}
+.color-option:hover, .color-option.active {
+    background-color: #aaa;
+}
+.btn-custom {
+    border: 1px solid #000;
+    background-color: #fff;
+    padding: 8px 15px;
+    cursor: pointer;
+}
+.btn-custom:hover {
+    background-color: #ddd;
+}
+#label-style{
+    color: #996c49;;
+}
+.tabs {
+display: flex;
+list-style: none;
+padding: 0;
+border-bottom: 2px solid #000;
+}
+
+.tabs li {
+    margin-right: 20px;
+    padding: 10px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.product-details {
+
+    line-height: 1.25em;
+    color: #111;
+    position: relative;
+    font-family: 'Cormorant Garamond', serif;
+}
+
+#gia_sp{
+
+    color: #b5b5b5;
+    font-size: 30px;
+    line-height: 1.5em;
+    font-weight: 500;
+}
+.add-to-cart-btnn {
+    background-color: #5C4033;
+    color: #fff;
+    border: none;
+    padding: 12px 30px;
+    border-radius: 12px;
+    font-size: 17px;
+    font-family: 'Georgia', serif;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s;
+    letter-spacing: 1px;
+    width: 100%; 
+    max-width: 500px; 
+    display: block;
+    margin: 0 auto;
+}
+
+.add-to-cart-btnn:hover {
+    background-color: #523a2f;
+    transform: scale(1.02);
+}
