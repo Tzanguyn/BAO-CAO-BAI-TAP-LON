@@ -29,6 +29,7 @@ $(document).ready(function() {
         var formData = new FormData(this);
         fetch('../CLASS/Login.php', {
             method: 'POST',
+            credentials: 'same-origin',
             body: formData
         })
         .then(response => response.text())

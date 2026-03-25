@@ -1,6 +1,7 @@
 ﻿<?php
 session_start();
 $id_user = isset($_SESSION['id_user']) ? $_SESSION['id_user'] : null;
+$isUserLoggedIn = isset($_SESSION['user_email']) && isset($_SESSION['user_role']) && $_SESSION['user_role'] === 'user' && isset($_SESSION['id_user']);
 ?>
 <?php
 include("../CLASS/Xuatttsanpham.php");
@@ -47,7 +48,7 @@ $p = new dulieu();
           <h4 class="text-uppercase text-center fw-bold">
             <?php
                 $link = "index.php";
-                if ($id_user) {
+              if ($isUserLoggedIn) {
                     $link .= "?id_user=" . $id_user;
                 }
               ?>
@@ -62,7 +63,7 @@ $p = new dulieu();
           </i>
           <i>
             <?php
-            if ($id_user) {
+            if ($isUserLoggedIn) {
               $p->anhdaidien("SELECT * FROM login_user WHERE user_id = $id_user");
             } 
             else {
@@ -73,7 +74,7 @@ $p = new dulieu();
           <i>
             <?php
                 $links = "Bag.php";
-                if ($id_user) {
+              if ($isUserLoggedIn) {
                     $links .= "?id_user=".$id_user;
                 }
                 echo '<a href="'.$links.'"><img src="https://i.postimg.cc/pd2PCwPG/giohang.png" alt="Giỏ hàng" id="giohang"></a>';
@@ -154,7 +155,7 @@ $p = new dulieu();
       <div class="row">
         <tr>
           <?php
-            if ($id_user) {
+            if ($isUserLoggedIn) {
               echo'<td><a href="../CLASS/logout.php" id="dangxuat">Đăng xuất</a></td>';
               ;
             } 
@@ -282,7 +283,7 @@ $p = new dulieu();
         <p style="width: 280px;">Cập nhật liên tục iPhone, Samsung, Xiaomi cùng ưu đãi trả góp 0%.</p>
               <?php
                 $link = "Category.php";
-                if ($id_user) {
+                if ($isUserLoggedIn) {
                     $link .= "?id_user=" . $id_user;
                 }
               ?>
@@ -368,7 +369,7 @@ $p = new dulieu();
         if ($dmRs && mysqli_num_rows($dmRs) > 0) {
           while ($dm = mysqli_fetch_assoc($dmRs)) {
             $dmLink = "Category.php?id_chinh=" . $dm['dm_iddanhmuc'];
-            if ($id_user) {
+            if ($isUserLoggedIn) {
               $dmLink .= "&id_user=" . $id_user;
             }
             $dmTenHienThi = $p->chuanHoaTiengVietHienThi($dm['dm_ten']);

@@ -1,13 +1,15 @@
 ﻿<?php
 session_start();
-$id_user = isset($_SESSION['id_user']) ? $_SESSION['id_user'] : null; 
-if (!isset($_SESSION['user_email']) || $_SESSION['user_role'] !== 'user') {
+$id_user = isset($_SESSION['id_user']) ? (int)$_SESSION['id_user'] : null;
+$isUserLoggedIn = isset($_SESSION['user_email']) && isset($_SESSION['user_role']) && $_SESSION['user_role'] === 'user' && isset($_SESSION['id_user']);
+if (!isset($_SESSION['user_email']) || $_SESSION['user_role'] !== 'user' || $id_user === null) {
   echo "<script>
       alert('Bạn phải đăng nhập để thực hiện chức năng này!');
       window.location.href = 'Category.php';
     </script>";
     exit(); 
 }
+
 ?>
 <?php
 include("../CLASS/Xuatttsanpham.php");
@@ -55,7 +57,7 @@ $p = new dulieu();
           <h4 class="text-uppercase text-center fw-bold">
             <?php
                 $link = "index.php";
-                if ($id_user) {
+              if ($isUserLoggedIn) {
                     $link .= "?id_user=" . $id_user;
                 }
               ?>
@@ -70,7 +72,7 @@ $p = new dulieu();
           </i>
           <i>
             <?php
-            if ($id_user) {
+            if ($isUserLoggedIn) {
               $p->anhdaidien("SELECT * FROM login_user WHERE user_id = $id_user");
             } 
             else {
@@ -81,7 +83,7 @@ $p = new dulieu();
           <i>
             <?php
                 $links = "Bag.php";
-                if ($id_user) {
+              if ($isUserLoggedIn) {
                     $links .= "?id_user=".$id_user;
                 }
                 echo '<a href="'.$links.'"><img src="https://i.postimg.cc/pd2PCwPG/giohang.png" alt="Giỏ hàng" id="giohang"></a>';

@@ -61,7 +61,7 @@ include '../QLSP/Ad_xulydonchitiet.php';
                 <label for="trangthai"><strong>🛠️ Trạng thái:</strong></label>
                 <select name="trangthai">
                     <?php
-                    $options = ['Cho_xac_nhan', 'Da_thanh_toan', 'Thanhtoan_Thatbai', 'Dang_giao', 'Da_giao', 'Da_huy'];
+                    $options = array('Cho_xac_nhan', 'Da_thanh_toan', 'Thanhtoan_Thatbai', 'Dang_giao', 'Da_giao', 'Da_huy');
                     foreach ($options as $opt) {
                         echo "<option value='$opt'" . ($trangthai == $opt ? " selected" : "") . ">$opt</option>";
                     }

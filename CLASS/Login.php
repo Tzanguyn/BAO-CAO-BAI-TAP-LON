@@ -28,7 +28,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         $_SESSION['user_role'] = 'user';
         $_SESSION['id_user'] = $userId;
         echo 'Đăng nhập thành công!';
-        echo '<meta http-equiv="refresh" content="1;url=../PHP/Category.php?id_user=' . $userId . '">';
+        echo '<meta http-equiv="refresh" content="1;url=../PHP/Category.php">';
     } 
     elseif (mysqli_num_rows($adminLoginResult) > 0) {
         session_start();

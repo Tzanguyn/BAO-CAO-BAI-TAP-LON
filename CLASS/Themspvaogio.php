@@ -7,8 +7,8 @@ if (!isset($_SESSION['user_email']) || $_SESSION['user_role'] !== 'user') {
     exit();
 }
 
-$id_user = isset($_SESSION['id_user']) ? (int)$_SESSION['id_user'] : 0;
-if (!$id_user) {
+$id_user = isset($_SESSION['id_user']) ? (int)$_SESSION['id_user'] : null;
+if ($id_user === null) {
     header("Location: ../PHP/Category.php");
     exit();
 }

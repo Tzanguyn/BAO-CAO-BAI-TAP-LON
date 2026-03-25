@@ -1,6 +1,7 @@
 ﻿<?php
 session_start();
 $id_user = isset($_SESSION['id_user']) ? $_SESSION['id_user'] : null; 
+$isUserLoggedIn = isset($_SESSION['user_email']) && isset($_SESSION['user_role']) && $_SESSION['user_role'] === 'user' && isset($_SESSION['id_user']);
 if (!isset($_SESSION['user_email']) || $_SESSION['user_role'] !== 'user') {
     echo '<meta http-equiv="refresh" content="0;url=Category.php">';
     exit(); 
@@ -55,7 +56,7 @@ $p = new dulieu();
           <h4 class="text-uppercase text-center fw-bold">
             <?php
                 $link = "index.php";
-                if ($id_user) {
+              if ($isUserLoggedIn) {
                     $link .= "?id_user=" . $id_user;
                 }
               ?>
@@ -70,7 +71,7 @@ $p = new dulieu();
           </i>
           <i>
             <?php
-            if ($id_user) {
+            if ($isUserLoggedIn) {
               $p->anhdaidien("SELECT * FROM login_user WHERE user_id = $id_user");
             } 
             else {
@@ -81,7 +82,7 @@ $p = new dulieu();
           <i>
             <?php
                 $links = "Bag.php";
-                if ($id_user) {
+              if ($isUserLoggedIn) {
                     $links .= "?id_user=".$id_user;
                 }
                 echo '<a href="'.$links.'"><img src="https://i.postimg.cc/pd2PCwPG/giohang.png" alt="Giỏ hàng" id="giohang"></a>';
@@ -118,7 +119,7 @@ $p = new dulieu();
       <div class="row">
         <tr>
           <?php
-            if ($id_user) {
+            if ($isUserLoggedIn) {
               echo'<td><a href="../CLASS/logout.php" id="dangxuat">Đăng xuất</a></td>';
               ;
             } 
@@ -243,7 +244,26 @@ $p = new dulieu();
         <?php
             // session_start();
             $id_user = $_SESSION['id_user'];
-            $id_donhang = $_GET['dh_id'];
+          $id_donhang = isset($_GET['dh_id']) ? (int)$_GET['dh_id'] : 0;
+
+          if ($id_donhang <= 0) {
+            $conn_tmp = new mysqli("localhost", "root", "", "baitaplon");
+            if (!$conn_tmp->connect_error) {
+              $query_latest = "SELECT dh_id FROM donhang WHERE user_id = '$id_user' AND dh_tongtien > 0 ORDER BY dh_id DESC LIMIT 1";
+              $result_latest = $conn_tmp->query($query_latest);
+              if ($result_latest && $result_latest->num_rows > 0) {
+                $row_latest = $result_latest->fetch_assoc();
+                $id_donhang = (int)$row_latest['dh_id'];
+              }
+              $conn_tmp->close();
+            }
+          }
+
+          if ($id_donhang <= 0) {
+            echo '<div class="alert alert-danger" role="alert">Không tìm thấy đơn hàng hợp lệ để thanh toán.</div>';
+            exit();
+          }
+
             $p->hienThiThongTinDonHang($id_user, $id_donhang);
             ?>
                 <div class="payment-methods">

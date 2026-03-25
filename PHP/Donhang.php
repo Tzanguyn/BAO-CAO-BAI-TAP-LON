@@ -1,6 +1,7 @@
 ﻿<?php
 session_start();
 $id_user = isset($_SESSION['id_user']) ? $_SESSION['id_user'] : null; 
+$isUserLoggedIn = isset($_SESSION['user_email']) && isset($_SESSION['user_role']) && $_SESSION['user_role'] === 'user' && isset($_SESSION['id_user']);
 if (!isset($_SESSION['user_email']) || $_SESSION['user_role'] !== 'user') {
     echo '<meta http-equiv="refresh" content="0;url=Category.php">';
     exit(); 
@@ -31,7 +32,7 @@ $p = new dulieu();
     <script src="../JS/login.js"></script>
     <script src="../JS/createAccount.js"></script>
     <script src="../JS/modalSwitch.js"></script>
-    <script src="../JS/donhangchitiet.js"></script>
+    <script src="../JS/donhangchitiet.js?v=20260325_05"></script>
 </head>
 
 <body>
@@ -52,7 +53,7 @@ $p = new dulieu();
           <h4 class="text-uppercase text-center fw-bold">
             <?php
                 $link = "index.php";
-                if ($id_user) {
+              if ($isUserLoggedIn) {
                     $link .= "?id_user=" . $id_user;
                 }
               ?>
@@ -67,7 +68,7 @@ $p = new dulieu();
           </i>
           <i>
             <?php
-            if ($id_user) {
+            if ($isUserLoggedIn) {
               $p->anhdaidien("SELECT * FROM login_user WHERE user_id = $id_user");
             } 
             else {
@@ -78,7 +79,7 @@ $p = new dulieu();
           <i>
             <?php
                 $links = "Bag.php";
-                if ($id_user) {
+              if ($isUserLoggedIn) {
                     $links .= "?id_user=".$id_user;
                 }
                 echo '<a href="'.$links.'"><img src="https://i.postimg.cc/pd2PCwPG/giohang.png" alt="Giỏ hàng" id="giohang"></a>';
@@ -115,7 +116,7 @@ $p = new dulieu();
       <div class="row">
         <tr>
           <?php
-            if ($id_user) {
+            if ($isUserLoggedIn) {
               echo'<td><a href="../CLASS/logout.php" id="dangxuat">Đăng xuất</a></td>';
               ;
             } 
@@ -287,7 +288,7 @@ $p = new dulieu();
                         <input type="hidden" id="id_dh" name="id_dh" value="<?= $_SESSION['dh_id_moi'] ?>">
                       <?php endif; ?>
                       <div id="xacnhan" class="mt-3" style="text-align: center;">
-                          <button type="submit" class="nut_bam disabled" id="xacnhan_donhang">
+                          <button type="submit" class="nut_bam" id="xacnhan_donhang">
                               Xác nhận đơn hàng & Thanh toán
                           </button>
                       </div>

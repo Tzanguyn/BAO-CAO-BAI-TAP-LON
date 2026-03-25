@@ -10,13 +10,14 @@ $(document).ready(function() {
         let password = document.getElementById("exampleInputPassword").value;
         let isValid = true;
         clearErrors();
-        let nameRegex = /^[A-Z][a-zA-Z]*$/;
+        // Allow Vietnamese diacritical marks and multi-word names
+        let nameRegex = /^[A-Za-zÀ-ỿ][\w\s'-]*$/u;
         if (!nameRegex.test(firstName)) {
-            document.getElementById("firstNameError").innerText = "First name phải bắt đầu bằng chữ in hoa và không chứa số hoặc ký tự đặc biệt.";
+            document.getElementById("firstNameError").innerText = "First name không được để trống và chỉ chứa chữ cái, dấu cách, dấu gạch.";
             isValid = false;
         }
         if (!nameRegex.test(lastName)) {
-            document.getElementById("lastNameError").innerText = "Last name phải bắt đầu bằng chữ in hoa và không chứa số hoặc ký tự đặc biệt.";
+            document.getElementById("lastNameError").innerText = "Last name không được để trống và chỉ chứa chữ cái, dấu cách, dấu gạch.";
             isValid = false;
         }
         let emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.(com|net|edu|org|gov|vn|uk)$/;

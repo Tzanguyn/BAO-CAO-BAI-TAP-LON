@@ -7,7 +7,8 @@ body {
 }
 
 #hop_dung_noidung {
-    height: 420px;
+    min-height: 420px;
+    height: auto;
     max-width: 1200px;
     margin: 0 auto;
 }
@@ -106,4 +107,10 @@ h3 {
 
 .nut_bam:hover {
     opacity: 0.8;
+}
+
+#xacnhan_donhang {
+    pointer-events: auto;
+    position: relative;
+    z-index: 2;
 }

@@ -32,15 +32,6 @@ $(document).ready(function () {
         return isValid;
     }
 
-    // Bật/tắt nút khi nhập input
-    $("#form_thanhtoan input").on("input", function () {
-        if (validateForm()) {
-            $("#xacnhan_donhang").removeClass("disabled").prop("disabled", false);
-        } else {
-            $("#xacnhan_donhang").addClass("disabled").prop("disabled", true);
-        }
-    });
-
     // Gửi form bằng fetch
     $("#form_thanhtoan").on("submit", function (e) {
         e.preventDefault();
@@ -53,15 +44,42 @@ $(document).ready(function () {
         let formData = new FormData(this);
         fetch('../CLASS/chitietdonhang.php', {
             method: 'POST',
+            credentials: 'same-origin',
             body: formData
         })
-        .then(response => response.json())
+        .then(response => response.text())
         .then(data => {
-            if (data.status === "success") {
-                window.location.href = "Donhangchitiet.php?dh_id=" + data.dh_id;
-            } else {
-                alert("Đặt hàng thất bại!");
+            let parsed;
+            try {
+                parsed = JSON.parse(data);
+            } catch (e) {
+                const raw = (data || "").toString().trim();
+                alert("Đặt hàng thất bại! Phản hồi máy chủ: " + (raw ? raw.substring(0, 180) : "(rỗng)"));
+                return;
             }
+
+            if (parsed.status === "success") {
+                window.location.href = "Donhangchitiet.php?dh_id=" + parsed.dh_id;
+            } else {
+                if (parsed.code === "not_logged_in") {
+                    alert("Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại.");
+                    window.location.href = "Category.php";
+                    return;
+                }
+                if (parsed.code === "empty_cart") {
+                    alert("Giỏ hàng đang trống. Vui lòng chọn sản phẩm trước khi đặt hàng.");
+                    return;
+                }
+                if (parsed.code === "schema_vanchuyen_failed") {
+                    alert("Lỗi cấu trúc dữ liệu bảng vận chuyển: " + (parsed.message || "unknown"));
+                    return;
+                }
+                var detail = parsed.message ? (" - " + parsed.message) : "";
+                alert("Đặt hàng thất bại! Mã lỗi: " + (parsed.code || "unknown") + detail);
+            }
+        })
+        .catch(function () {
+            alert("Không thể kết nối máy chủ. Vui lòng thử lại.");
         });
 
     });

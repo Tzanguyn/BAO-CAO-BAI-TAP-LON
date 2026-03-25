@@ -8,7 +8,7 @@ if (!isset($_SESSION['admin_email']) || !isset($_SESSION['user_role']) || $_SESS
 }
 
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
-    $conn = mysqli_connect("localhost", "usertmdt", "passtmdt", "baitaplon");
+    $conn = mysqli_connect("localhost", "root", "", "baitaplon");
     if (!$conn) {
         die("Kết nối thất bại: " . mysqli_connect_error());
     }

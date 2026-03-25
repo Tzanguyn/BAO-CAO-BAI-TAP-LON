@@ -657,6 +657,7 @@ class dulieu extends tmdt
         $donhang = $_SESSION['donhang_tam'];
         $tong_tien = $donhang['tong_tien'];
         $danhsach_sp = $donhang['san_pham'];
+        $tong_tien_hienthi = number_format((float)$tong_tien, 0, ',', '.');
     
         foreach ($danhsach_sp as $sp) {
             $anh = $sp['anhsp'];
@@ -664,6 +665,8 @@ class dulieu extends tmdt
             $soluong = $sp['so_luong'];
             $gia = $sp['gia_ban'];
             $sp_tongtien = $sp['thanh_tien'];
+            $gia_hienthi = number_format((float)$gia, 0, ',', '.');
+            $sp_tongtien_hienthi = number_format((float)$sp_tongtien, 0, ',', '.');
     
             echo '
                 <div class="muc_giohang">
@@ -671,8 +674,8 @@ class dulieu extends tmdt
                     <div>
                         <p><strong>Sản phẩm:</strong> ' . $ten . '</p>
                         <p><strong>Số lượng:</strong> ' . $soluong . '</p>
-                        <p><strong>Giá:</strong> ' . $gia . ' VND</p>
-                        <p><strong>Tổng:</strong> ' . $sp_tongtien . ' VND</p>
+                        <p><strong>Giá:</strong> ' . $gia_hienthi . ' VND</p>
+                        <p><strong>Tổng:</strong> ' . $sp_tongtien_hienthi . ' VND</p>
                     </div>
                 </div>
             ';
@@ -681,7 +684,7 @@ class dulieu extends tmdt
         echo '
             </div>
             <div id="tong_tien" style="text-align: center;">
-                Tổng tiền: <span>' . $tong_tien . ' VND</span>
+                Tổng tiền: <span>' . $tong_tien_hienthi . ' VND</span>
             </div>
             <div style="text-align: center; margin-top: 10px;">
                 <form method="POST">
@@ -701,6 +704,7 @@ class dulieu extends tmdt
     
         $row = mysqli_fetch_array($ketqua);
         $dh_tongtien = $row['dh_tongtien'];
+        $dh_tongtien_hienthi = number_format((float)$dh_tongtien, 0, ',', '.');
         $query_ctdh = "SELECT * FROM donhang_chitiet WHERE dh_id = '$dh_id'";
         $kq_ctdh = mysqli_query($link, $query_ctdh);
     
@@ -714,6 +718,8 @@ class dulieu extends tmdt
             $soluong = $rows['dhct_soluong'];
             $gia = $rows['dhct_giabansp'];
             $sp_tongtien = $rows['dhct_thanhtien'];
+            $gia_hienthi = number_format((float)$gia, 0, ',', '.');
+            $sp_tongtien_hienthi = number_format((float)$sp_tongtien, 0, ',', '.');
     
             echo '
                 <div class="muc_giohang">
@@ -721,8 +727,8 @@ class dulieu extends tmdt
                     <div>
                         <p><strong>Sản phẩm:</strong>' . $ten . '</p>
                         <p><strong>Số lượng:</strong> ' . $soluong . '</p>
-                        <p><strong>Giá:</strong> '.$gia.' VND</p>
-                        <p><strong>Tổng:</strong> '.$sp_tongtien.' VND</p>
+                        <p><strong>Giá:</strong> '.$gia_hienthi.' VND</p>
+                        <p><strong>Tổng:</strong> '.$sp_tongtien_hienthi.' VND</p>
                     </div>
                 </div>
             ';
@@ -732,7 +738,7 @@ class dulieu extends tmdt
             </div>
             </div>
             <div id="tong_tien" style="text-align: center;">
-                Tổng tiền: <span>'.$dh_tongtien.' VND</span>
+                Tổng tiền: <span>'.$dh_tongtien_hienthi.' VND</span>
             </div>
             <div style="text-align: center; margin-top: 10px;">
                 <form method="POST">
@@ -804,7 +810,9 @@ class dulieu extends tmdt
                             <td>' . number_format($sp['dhct_thanhtien'], 0, ',', '.') . '₫</td>
                         </tr>';
                 }
-    
+
+        $tong_tien_hienthi = number_format((float)$donhang['dh_tongtien'], 0, ',', '.');
+
         echo '  </tbody>
             </table>
         </div>';
@@ -812,7 +820,7 @@ class dulieu extends tmdt
         echo '
         <div class="col-md-4">
             <div class="total-price" style="text-align: center;">
-                Tổng Tiền: '.$donhang['dh_tongtien'].'₫ 
+                Tổng Tiền: '.$tong_tien_hienthi.'đ 
             <br>💰 💰 💰 💰 💰
             </div>';
     

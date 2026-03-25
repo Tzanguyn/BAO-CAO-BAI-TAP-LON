@@ -9,8 +9,6 @@ function submit1(sp_id) {
     var tongEl = document.getElementById("tong_tien-" + sp_id);
     var giaSanPham = giaEl.getAttribute("data-raw-price") || giaEl.textContent.replace(/[^\d.]/g, '');
     var tongtien = tongEl.getAttribute("data-raw-total") || tongEl.textContent.replace(/[^\d.]/g, '');
-    var urlParams = new URLSearchParams(window.location.search);
-    var id_user = urlParams.get('id_user');
 
     var formData = new FormData();
     formData.append('sp_id', sp_id);
@@ -23,14 +21,26 @@ function submit1(sp_id) {
 
     fetch('../CLASS/Themspvaogio.php', {
         method: 'POST',
+        credentials: 'same-origin',
         body: formData
     })
-    .then(response => response.text())
+    .then(response => {
+        // Nếu server redirect về Category.php nghĩa là session chưa hợp lệ.
+        if (response.redirected && response.url.indexOf('Category.php') !== -1) {
+            alert('Bạn phải đăng nhập để thêm sản phẩm vào giỏ hàng!');
+            window.location.href = '../PHP/Category.php';
+            return null;
+        }
+        return response.text();
+    })
     .then(data => {
-        console.log("PHP trả về:", data);
-        window.location.href = '../PHP/Bag.php?id_user=' + id_user;
+        if (data === null) {
+            return;
+        }
+        window.location.href = '../PHP/Bag.php';
     })
     .catch(err => {
         console.error("Lỗi fetch:", err);
+        alert('Có lỗi khi thêm sản phẩm vào giỏ hàng. Vui lòng thử lại!');
     });
 }
