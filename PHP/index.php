@@ -274,7 +274,7 @@ $p = new dulieu();
   <div class="ct1 row g-0" style="height: 700px;">
     <div class="row g-0">
       <div class="col-md-8 d-none d-md-block">
-      <img src="https://placehold.co/1600x900?text=Smartphone+Store+Banner" alt="Cửa hàng điện thoại" style="width: 100%; height: 550px; object-fit: cover;">
+      <img src="../IMG/Gemini_Generated_Image_ocujkmocujkmocuj.png" alt="Cửa hàng điện thoại" style="width: 100%; height: 550px; object-fit: cover;">
       </div>
       <div class="col-12 col-md-4" style="background-color:#efebe2; height: 550px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;">
         <h2 class="line-heading pb-3" style="font-size: 1.7rem; font-weight: bold; color: #555; letter-spacing: 2px; width: 320px;">
@@ -308,8 +308,8 @@ $p = new dulieu();
         <div class="col-4 col-md-4 px-2">
           <div class="product-item horizontal-product-item" style="position: relative;">
               <div class="product-image">
-                  <img src="https://placehold.co/900x900?text=iPhone" class="main-img" alt="iPhone">
-                  <img src="https://placehold.co/900x900?text=iPhone+Series" class="hover-img" alt="iPhone Hover">
+                  <img src="../IMG/logoapple.jpg" class="main-img" alt="iPhone">
+                  <img src="../IMG/logoapple.jpg" class="hover-img" alt="iPhone Hover">
               </div>
               <a class="pt-3" href="Category.php?id_chinh=1" style="text-decoration: none;">
               <h2 class="product-name horizontal-product-item text-center" style="position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%);">
@@ -324,8 +324,8 @@ $p = new dulieu();
       <div class="col-4 col-md-4 px-2">
           <div class="product-item horizontal-product-item" style="position: relative;">
               <div class="product-image">
-                  <img src="https://placehold.co/900x900?text=Samsung" class="main-img" alt="Samsung">
-                  <img src="https://placehold.co/900x900?text=Galaxy+Series" class="hover-img" alt="Samsung Hover">
+                  <img src="../IMG/logosamsung.avif" class="main-img" alt="Samsung">
+                  <img src="../IMG/logosamsung.avif" class="hover-img" alt="Samsung Hover">
               </div>
               <a class="pt-3" href="Category.php?id_chinh=2" style="text-decoration: none;">
               <h2 class="product-name horizontal-product-item text-center" style="position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%);">
@@ -339,8 +339,8 @@ $p = new dulieu();
       <div class="col-4 col-md-4 px-2">
           <div class="product-item horizontal-product-item" style="position: relative;">
               <div class="product-image">
-                  <img src="https://placehold.co/900x900?text=Xiaomi" class="main-img" alt="Xiaomi">
-                  <img src="https://placehold.co/900x900?text=Redmi+Series" class="hover-img" alt="Xiaomi Hover">
+                  <img src="../IMG/logo-xiaomi-hien-nay.jpg" class="main-img" alt="Xiaomi">
+                  <img src="../IMG/logo-xiaomi-hien-nay.jpg" class="hover-img" alt="Xiaomi Hover">
               </div>
               <a class="pt-3" href="Category.php?id_chinh=3" style="text-decoration: none;">
               <h2 class="product-name horizontal-product-item text-center" style="position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%);">
